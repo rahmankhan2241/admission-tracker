@@ -1,0 +1,18 @@
+# Local report data (contains student details - never commit it)
+data/
+*.xlsx
+*.csv
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Tool folders
+.freebuff/
+.cloud-attachments/
