@@ -90,6 +90,19 @@ if "df" not in st.session_state:
     st.session_state.loaded_year = None
 
 
+def setting(name: str, fallback: str = "") -> str:
+    """Read a value from Streamlit secrets, else from the environment."""
+    try:
+        value = st.secrets.get(name, "")
+    except Exception:  # noqa: BLE001 - no secrets file is fine
+        value = ""
+    return str(value) if value else fallback
+
+
+DEFAULT_ID = setting("ERP_USERNAME", DEFAULT_USER)
+DEFAULT_PASS = setting("ERP_PASSWORD", DEFAULT_PASSWORD)
+
+
 # -------------------------------------------------------------------- UI
 st.title("Admission Tracker")
 st.caption("Consolidated admission report for every branch. Same columns as the ERP "
@@ -97,8 +110,8 @@ st.caption("Consolidated admission report for every branch. Same columns as the 
 
 with st.sidebar:
     st.subheader("ERP login")
-    username = st.text_input("ERP ID", value=st.session_state.get("username", DEFAULT_USER))
-    password = st.text_input("Password", value=st.session_state.get("password", DEFAULT_PASSWORD), type="password")
+    username = st.text_input("ERP ID", value=st.session_state.get("username", DEFAULT_ID))
+    password = st.text_input("Password", value=st.session_state.get("password", DEFAULT_PASS), type="password")
     if st.button("Connect", use_container_width=True):
         try:
             client = ErpClient(username, password)
