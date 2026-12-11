@@ -39,6 +39,13 @@ export ERP_USERNAME=your_erp_id
 export ERP_PASSWORD=your_password
 ```
 
+On Windows, save them once with:
+
+```bat
+setx ERP_USERNAME "your_erp_id"
+setx ERP_PASSWORD "your_password"
+```
+
 Start the app:
 
 ```bash
@@ -50,6 +57,38 @@ filters, and press **Download Excel (filtered)**.
 
 A full year takes about 1 to 3 minutes, because it reads every branch. The result is
 saved in `data/`, so the next run is instant.
+
+## Deploy on Streamlit Community Cloud
+
+1. Sign in at <https://share.streamlit.io> with the GitHub account that owns this repo.
+   Allow it to read private repositories when it asks.
+2. Press **Create app**, then **Deploy a public app from GitHub** (the same form works
+   for a private repo).
+3. Fill in:
+   - Repository: `rahmankhan2241/admission-tracker`
+   - Branch: `main`
+   - Main file path: `app.py`
+4. Open **Advanced settings -> Secrets** and paste:
+
+   ```toml
+   ERP_USERNAME = "your_erp_id"
+   ERP_PASSWORD = "your_password"
+   ```
+
+5. Press **Deploy**. The app is ready in about two minutes at
+   `https://<app-name>.streamlit.io`.
+
+The app reads the login from secrets first, then from the environment, so the same
+code runs on your PC and on the cloud.
+
+Notes for the cloud run:
+
+- The server has no saved data, so the first fetch of a year takes 1 to 3 minutes.
+  The container is wiped when it restarts, so `data/` does not last.
+- The app must reach the ERP from the cloud. If the login fails there, the ERP is
+  probably blocking outside requests.
+- A public app URL can be opened by anyone who has the link. Keep the repo private,
+  and use the app settings to limit who can see it.
 
 ## Notes
 
